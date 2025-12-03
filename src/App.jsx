@@ -12,6 +12,9 @@ import windIcon from "./assets/wind.png";
 import clearMoonIcon from "./assets/clearMoon.png";
 import cloudMoonIcon from "./assets/cloudMoon.png";
 import nightRainIcon from "./assets/nightRain.png";
+import thunderIcon from "./assets/thunder.png";
+import foggyIcon from "./assets/foggy.png";
+import cloudsIcon from "./assets/clouds.png";
 
 const WeatherDetails = ({icon, temp, city, country, lat, log, humidity, wind}) =>{
   return(
@@ -80,8 +83,12 @@ function App() {
     "09n" : nightRainIcon,
     "10d" : rainIcon,
     "10n" : nightRainIcon,
+    "11d" : thunderIcon,
+    "11n" : thunderIcon,
     "13d" : snowIcon,
     "13n" : snowIcon,
+    "50d" : foggyIcon,
+    "50n" : foggyIcon,
   };
 
   const search = async ()=>{
@@ -112,7 +119,7 @@ function App() {
       setLat(data.coord.lat);
 
       const weatherIconCode = data.weather[0].icon;
-      setIcon( weatherIconMap[weatherIconCode] || clearIcon);
+      setIcon( weatherIconMap[weatherIconCode] || cloudIcon);
       setCityNotFound(false);
 
      }
